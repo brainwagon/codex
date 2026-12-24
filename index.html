@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#031431">
+  <title>A Christmas Wish</title>
+  <link rel="icon" href="assets/star.svg">
+  <link rel="stylesheet" href="card.css">
+  <script defer src="card.js"></script>
+</head>
+<body>
+  <main>
+    <picture>
+      <source media="(max-aspect-ratio: 7/10)" srcset="assets/valley-tall.webp">
+      <source media="(max-aspect-ratio: 13/10)" srcset="assets/valley-square.webp">
+      <img id="valley" src="assets/valley.webp" alt="A little red fox looks across a frozen lake toward a Christmas tree. Lights from the snowy village shimmer on the ice.">
+    </picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="sky">
+      <h1><img src="assets/greeting.webp" alt="Merry Christmas"></h1>
+      <div id="blessing" aria-live="polite" aria-atomic="true">
+        <svg aria-hidden="true" viewBox="0 0 200 40">
+          <path d="M0 20L77 19V21ZM200 20L123 19V21Z"/>
+          <path d="M100 0Q102 18 116 20Q102 22 100 40Q98 22 84 20Q98 18 100 0"/>
+        </svg>
+        <p></p>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="sound" aria-pressed="false" aria-label="Sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 17V6L20 3V14M9 9L20 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <ellipse cx="6.2" cy="17.7" rx="3.7" ry="2.8" transform="rotate(-20 6 18)"/>
+          <ellipse cx="17.2" cy="14.7" rx="3.7" ry="2.8" transform="rotate(-20 17 15)"/>
+        </svg>
+        <span>Sound off</span>
+      </button>
+      <button id="motion" aria-label="Pause animation" title="Pause animation">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="pause" d="M6 4H10V20H6ZM14 4H18V20H14Z"/>
+          <path class="play" d="M6 3L21 12L6 21Z"/>
+        </svg>
+      </button>
+    </div>
+    <button id="wish">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M12 3Q13 15 23 16Q13 17 12 29Q11 17 1 16Q11 15 12 3M24 0Q24 6 30 7Q24 8 24 14Q23 8 18 7Q23 6 24 0M25 18Q26 23 31 24Q26 24 25 30Q24 24 19 24Q24 23 25 18"/>
+      </svg>
+      <span>Make a wish</span>
+    </button>
+    <audio id="music" src="assets/midwinter.mp3" preload="none" loop></audio>
+    <audio id="chime" src="assets/chime.mp3" preload="auto"></audio>
+  </main>
+</body>
+</html>
